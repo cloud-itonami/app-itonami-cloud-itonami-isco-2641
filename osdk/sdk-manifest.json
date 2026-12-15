@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-264-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2641",
+  "ontologySha256": "96f788c5dfa24fa31330f5636502fec4e46944e4a6f34a317c102953f6aef063",
+  "ontologyMetadataSha256": "c867f787fcaf2117da032b9768350cac06f55438bd1c9a3dd38b083f85f6bec4",
+  "sdkTreeSha256": "7d4185830c0afb8acf215bd7868ebc183ffeb4ea7649dad2a0f64a728be12f50",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2cbe08c6ee129a2dde6881fc2c8b8df80b4596e5aa1a9474aef9e8b522741b25"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b3090d18429d41f18942653285b91fb3892739a5a5ca986e253c95c720597876"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "ea89947874cb2a63a9c3cd8050c505af8d04ee6d81226f38e894f485ef5e4fbc"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSerializationSchedule.ts",
+      "sha256": "d138936ba6b8967021e96bc6d3bb2328c22d0b20b35878a8aa4de246e73a8274"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchFulfilmentOrder.ts",
+      "sha256": "b4b36f5e1c06d7c922ceca6886b49aa83c3e48c4ba162fcee9b8e3fe61faafe7"
+    },
+    {
+      "path": "sdk/ontology/actions/publishRightsOverride.ts",
+      "sha256": "b49e7345eb210e279cce1e8b3984cb58e63bb344c4abf16511e11956078d885d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerManuscript.ts",
+      "sha256": "53dc69e1433d7d6382079c7ebc6c4e56ad9d9307ae4c4bb25d7c450016be4618"
+    },
+    {
+      "path": "sdk/ontology/actions/resolvePlagiarismFlag.ts",
+      "sha256": "828b0ec57fe473633ac3e99f4d5dffdbc5564983b7c1d27e30917e531e0ff8d4"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "b48cc07a73414c594af06476a3fb2a0597610e949f2b489386f6f73e77739ad8"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e44701a4cfe8d23a4dd88211392454c52851e5233583f808d159f091fcfbfb97"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "167c8f04d96c9b1d4f3e7ef95072c39c78193eefeb9871fac8e9ba6aa8a660ad"
+    },
+    {
+      "path": "sdk/ontology/objects/FulfilmentOrder.ts",
+      "sha256": "f0b75ec8e3003865d172762e3edde3cdc9a8ab4aa866ffc848362306f80d137f"
+    },
+    {
+      "path": "sdk/ontology/objects/Manuscript.ts",
+      "sha256": "a1217f20011c309d7372ccffd95b794e28005527f65011e5fbde87885fb3bc6c"
+    },
+    {
+      "path": "sdk/ontology/objects/PlagiarismFlag.ts",
+      "sha256": "a4cabc1cf960ccfde98507a4855b185793a406a504e9205147be72b49a9ca424"
+    },
+    {
+      "path": "sdk/ontology/objects/RightsRecord.ts",
+      "sha256": "2c6eb178a0351e9c7c6113bbb9e0f970d43a564e0a6c422aacaebcd2388b8479"
+    },
+    {
+      "path": "sdk/ontology/objects/SerializationSchedule.ts",
+      "sha256": "3455bf3510566420f760f3d8d79f40414fdb0ad9a1ed269fc7816e1119b63a42"
+    },
+    {
+      "path": "sdk/ontology/objects/WritingGovernorPolicy.ts",
+      "sha256": "5f42bf7aa166f32acb8235932207b5a08278150e07c9f6a26b71611bd66475f4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

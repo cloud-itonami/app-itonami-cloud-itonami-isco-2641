@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2641
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.independentwritingpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2641")
+  (:iri-base "https://itonami.cloud/ns/independent-writing-practice#")
+
+  (class :independent-writing-practice/Manuscript
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/title :independent-writing-practice/genre :independent-writing-practice/wordCount :independent-writing-practice/blobRef :independent-writing-practice/lastModified :independent-writing-practice/isPublished])
+    (:invariant "bodyRef must resolve to a blob store entry; no property of type string may contain more than 1024 characters of manuscript prose.")
+    (:meaning "Enforces that long-form manuscript text is stored as a content-addressable blob and never materialized as a datom."))
+
+  (class :independent-writing-practice/SerializationSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/scheduleName :independent-writing-practice/episodeIntervalDays :independent-writing-practice/startDate :independent-writing-practice/endDate :independent-writing-practice/isActive])
+    (:invariant "If riskLevel is 'high' or 'safety-critical', then requiresHumanSignoff must be true and no action may bypass the governor.")
+    (:meaning "Ensures that high-risk and safety-critical actions are never auto-approved by the actor."))
+
+  (class :independent-writing-practice/RightsRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/rightsType :independent-writing-practice/licenseIdentifier :independent-writing-practice/isDisclosed :independent-writing-practice/registeredAt :independent-writing-practice/overrideCount])
+    (:invariant "episodeIntervalDays > 0 and no two active schedules for the same manuscript may have overlapping date ranges.")
+    (:meaning "Guarantees that episode intervals remain positive and schedules do not overlap."))
+
+  (class :independent-writing-practice/FulfilmentOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/orderCode :independent-writing-practice/quantity :independent-writing-practice/bindingType :independent-writing-practice/shippingStatus :independent-writing-practice/robotAssigned])
+    (:invariant "isDisclosed must be false until the associated manuscript has isPublished set to true.")
+    (:meaning "Prevents premature disclosure of unreleased manuscript rights."))
+
+  (class :independent-writing-practice/WritingGovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/policyName :independent-writing-practice/riskLevel :independent-writing-practice/requiresHumanSignoff :independent-writing-practice/enforcedAt :independent-writing-practice/isActive])
+    (:invariant "robotAssigned may only be set to true after the fulfilment robot passes its identity and capability attestation.")
+    (:meaning "Ensures physical fulfilment is only dispatched to verified robots."))
+
+  (class :independent-writing-practice/PlagiarismFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:independent-writing-practice/DomainGovernedArtifact])
+    (:primary-key :independent-writing-practice/entityId)
+    (:required [:independent-writing-practice/entityId :independent-writing-practice/flagSource :independent-writing-practice/similarityScore :independent-writing-practice/isResolved :independent-writing-practice/flaggedAt :independent-writing-practice/resolvedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An automated or manual flag raised against a manuscript for potential plagiarism concerns."))
+
+  (relation :independent-writing-practice/manuscriptHasRightsRecord
+    (:from :independent-writing-practice/Manuscript)
+    (:to :independent-writing-practice/RightsRecord)
+    (:foreign-key :independent-writing-practice/entityId))
+
+  (relation :independent-writing-practice/manuscriptScheduledBy
+    (:from :independent-writing-practice/Manuscript)
+    (:to :independent-writing-practice/SerializationSchedule)
+    (:foreign-key :independent-writing-practice/entityId))
+
+  (relation :independent-writing-practice/fulfilmentOrderForManuscript
+    (:from :independent-writing-practice/FulfilmentOrder)
+    (:to :independent-writing-practice/Manuscript)
+    (:foreign-key :independent-writing-practice/entityId))
+
+  (relation :independent-writing-practice/governorPolicyGatesManuscript
+    (:from :independent-writing-practice/WritingGovernorPolicy)
+    (:to :independent-writing-practice/Manuscript)
+    (:foreign-key :independent-writing-practice/entityId))
+
+  (relation :independent-writing-practice/plagiarismFlagOnManuscript
+    (:from :independent-writing-practice/PlagiarismFlag)
+    (:to :independent-writing-practice/Manuscript)
+    (:foreign-key :independent-writing-practice/entityId))
+
+  (action :independent-writing-practice/register-manuscript
+    (:target :independent-writing-practice/Manuscript)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new manuscript with its title, genre, word count, and blob reference."))
+
+  (action :independent-writing-practice/publish-rights-override
+    (:target :independent-writing-practice/RightsRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Overrides a rights disclosure restriction; requires human sign-off when risk level is high or safety-critical."))
+
+  (action :independent-writing-practice/dispatch-fulfilment-order
+    (:target :independent-writing-practice/FulfilmentOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a fulfilment robot to a pending order and initiates physical print-and-ship."))
+
+  (action :independent-writing-practice/activate-serialization-schedule
+    (:target :independent-writing-practice/SerializationSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a serialization schedule so episodes are released on their configured interval."))
+
+  (action :independent-writing-practice/resolve-plagiarism-flag
+    (:target :independent-writing-practice/PlagiarismFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a plagiarism flag as resolved after review; safety-critical resolutions require governor approval."))
+
+  (action :independent-writing-practice/update-governor-policy
+    (:target :independent-writing-practice/WritingGovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Modifies the risk level or sign-off requirement of an existing governor policy."))
+
+)
