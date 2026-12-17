@@ -1,6 +1,3 @@
-export { activateSerializationSchedule } from './actions/activateSerializationSchedule.js';
-export { dispatchFulfilmentOrder } from './actions/dispatchFulfilmentOrder.js';
-export { publishRightsOverride } from './actions/publishRightsOverride.js';
-export { registerManuscript } from './actions/registerManuscript.js';
-export { resolvePlagiarismFlag } from './actions/resolvePlagiarismFlag.js';
-export { updateGovernorPolicy } from './actions/updateGovernorPolicy.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

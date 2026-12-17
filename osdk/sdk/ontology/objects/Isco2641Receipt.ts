@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RightsRecord } from './RightsRecord.js';
-import type { SerializationSchedule } from './SerializationSchedule.js';
-import type { FulfilmentOrder } from './FulfilmentOrder.js';
-import type { WritingGovernorPolicy } from './WritingGovernorPolicy.js';
-import type { PlagiarismFlag } from './PlagiarismFlag.js';
+import type { Isco2641SchemeEntry } from './Isco2641SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace Manuscript {
+export namespace Isco2641Receipt {
   export type PropertyKeys =
-    | 'blobRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'genre'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'lastModified'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wordCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingPolicy: $SingleLinkAccessor<WritingGovernorPolicy>;
-    readonly manuscript: $SingleLinkAccessor<FulfilmentOrder>;
-    readonly manuscriptRef5: $SingleLinkAccessor<PlagiarismFlag>;
-    readonly rightsRecords: RightsRecord.ObjectSet;
-    readonly schedules: SerializationSchedule.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2641SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlobRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blobRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,21 +58,9 @@ export namespace Manuscript {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Genre'
-     */
-    readonly genre: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +70,39 @@ export namespace Manuscript {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'ReceiptId'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,41 +118,41 @@ export namespace Manuscript {
     /**
      *   property status: active
      *
-     *   display name: 'WordCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly wordCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<Manuscript, Manuscript.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2641Receipt, Isco2641Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Manuscript.Props = keyof Manuscript.Props,
-  > = $Osdk.Instance<Manuscript, OPTIONS, K>;
+    K extends keyof Isco2641Receipt.Props = keyof Isco2641Receipt.Props,
+  > = $Osdk.Instance<Isco2641Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof Manuscript.Props = keyof Manuscript.Props,
+    K extends keyof Isco2641Receipt.Props = keyof Isco2641Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface Manuscript extends $ObjectTypeDefinition {
+export interface Isco2641Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'Manuscript';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2641Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: Manuscript.ObjectSet;
-    props: Manuscript.Props;
-    linksType: Manuscript.Links;
-    strictProps: Manuscript.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'Manuscript';
-    description: 'A long-form written work owned by the author; body text is stored as a blob reference, never as a datom.';
-    displayName: 'Manuscript';
+    objectSet: Isco2641Receipt.ObjectSet;
+    props: Isco2641Receipt.Props;
+    linksType: Isco2641Receipt.Links;
+    strictProps: Isco2641Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2641Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2641.';
+    displayName: 'ISCO-2641 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -161,28 +160,24 @@ export interface Manuscript extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicy: $ObjectMetadata.Link<WritingGovernorPolicy, false>;
-      manuscript: $ObjectMetadata.Link<FulfilmentOrder, false>;
-      manuscriptRef5: $ObjectMetadata.Link<PlagiarismFlag, false>;
-      rightsRecords: $ObjectMetadata.Link<RightsRecord, true>;
-      schedules: $ObjectMetadata.Link<SerializationSchedule, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2641SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlobRef'
+       *   display name: 'CanonicalTargetId'
        */
-      blobRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,21 +193,9 @@ export interface Manuscript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Genre'
-       */
-      genre: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +205,39 @@ export interface Manuscript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'OntologyVerificationState'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'ReceiptId'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,25 +253,25 @@ export interface Manuscript extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WordCount'
+       *   display name: 'VerifiedAt'
        */
-      wordCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.Manuscript';
+    rid: 'ri.Isco2641Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const Manuscript = {
+export const Isco2641Receipt = {
   type: 'object',
-  apiName: 'Manuscript',
+  apiName: 'Isco2641Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.Manuscript',
+    rid: 'ri.Isco2641Receipt',
   },
-} satisfies Manuscript & { internalDoNotUseMetadata: { rid: string } } as Manuscript;
+} satisfies Isco2641Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2641Receipt;
