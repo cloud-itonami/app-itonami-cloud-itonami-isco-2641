@@ -1,6 +1,6 @@
-export { FulfilmentOrder } from './objects/FulfilmentOrder.js';
-export { Manuscript } from './objects/Manuscript.js';
-export { PlagiarismFlag } from './objects/PlagiarismFlag.js';
-export { RightsRecord } from './objects/RightsRecord.js';
-export { SerializationSchedule } from './objects/SerializationSchedule.js';
-export { WritingGovernorPolicy } from './objects/WritingGovernorPolicy.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2641ConceptNode } from './objects/Isco2641ConceptNode.js';
+export { Isco2641CrosswalkEdge } from './objects/Isco2641CrosswalkEdge.js';
+export { Isco2641Receipt } from './objects/Isco2641Receipt.js';
+export { Isco2641SchemeEntry } from './objects/Isco2641SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

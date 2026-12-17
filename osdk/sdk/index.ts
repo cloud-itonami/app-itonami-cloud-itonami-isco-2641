@@ -1,23 +1,16 @@
-export {
-  activateSerializationSchedule,
-  dispatchFulfilmentOrder,
-  publishRightsOverride,
-  registerManuscript,
-  resolvePlagiarismFlag,
-  updateGovernorPolicy,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  FulfilmentOrder,
-  Manuscript,
-  PlagiarismFlag,
-  RightsRecord,
-  SerializationSchedule,
-  WritingGovernorPolicy,
+  RepositoryAnchor,
+  Isco2641ConceptNode,
+  Isco2641CrosswalkEdge,
+  Isco2641Receipt,
+  Isco2641SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
