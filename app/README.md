@@ -57,9 +57,9 @@ consent logic and no remote fallback.
 - `npm run build`: static build into `app/dist/`.
 - `npm test`: builds, then runs `node --test test/*.test.mjs`.
 - `npm run build:desktop`: static build, then a Tauri desktop build.
-- `npm run build:android`: via `sh scripts/android-apk.sh` (needs the
+- `npm run build:android`: via `node scripts/android-apk.mts` (needs the
   Android SDK + NDK 27, JDK 21, and the `aarch64-linux-android` and `x86_64-linux-android` Rust targets;
-  `sh scripts/android-apk.sh --release` builds the unsigned release APK that the CI job `apk` keeps).
+  `node scripts/android-apk.mts --release` builds the unsigned release APK that the CI job `apk` keeps).
 - `node scripts/scaffold.mjs <repo-root> [--repo <name>] [--no-icons]`:
   stamp this template into a series repository and rewrite its identity
   files from the repository name and its `blueprint.edn`. The name comes

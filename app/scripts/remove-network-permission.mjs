@@ -11,7 +11,7 @@
 // `tauri android init` from embedded CLI templates; AndroidConfig has no
 // permissions field), so a one-off edit would resurrect on the next init.
 // This script is tracked and re-applied after every init by
-// scripts/android-apk.sh, which makes the removal persistent.
+// scripts/android-apk.mts, which makes the removal persistent.
 //
 // Usage: node scripts/remove-network-permission.mjs [manifestPath]
 // Idempotent: a manifest already carrying tools:node="remove" is left as-is.
