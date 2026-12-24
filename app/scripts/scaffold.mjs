@@ -19,7 +19,7 @@ const HERE = fileURLToPath(new URL("../", import.meta.url));
 export const TEMPLATE_FILES = [
   ".gitignore",
   "README.md",
-  "scripts/android-apk.sh",
+  "scripts/android-apk.mts",
   "scripts/build.mjs",
   "scripts/console.mjs",
   "scripts/edn.mjs",
@@ -36,6 +36,7 @@ export const TEMPLATE_FILES = [
   "src-tauri/capabilities/main.json",
   "src-tauri/src/lib.rs",
   "src-tauri/src/main.rs",
+  "test/android-apk.test.mts",
   "test/build.test.mjs",
   "test/console.test.mjs",
   "test/identity.test.mjs",
@@ -108,7 +109,6 @@ export async function scaffold(repoRoot, { icons = true, repo: repoName = null }
       await mkdir(join(app, name.slice(0, name.lastIndexOf("/"))), { recursive: true });
       await copyFile(join(HERE, name), join(app, name));
     }
-    await execFileSync("chmod", ["755", join(app, "scripts/android-apk.sh")]);
   }
   await mkdir(join(app, "icon"), { recursive: true });
   await mkdir(join(app, "src-tauri"), { recursive: true });
@@ -128,10 +128,10 @@ export async function scaffold(repoRoot, { icons = true, repo: repoName = null }
     itonami: { id: identity.id, title: identity.title, source: identity.source },
     scripts: {
       build: "node scripts/build.mjs",
-      test: "npm run build && node --test test/*.test.mjs",
+      test: "npm run build && node --test test/*.test.mjs test/*.test.mts",
       tauri: "tauri",
       "build:desktop": "npm run build && tauri build --no-bundle",
-      "build:android": "sh scripts/android-apk.sh",
+      "build:android": "node scripts/android-apk.mts",
     },
     devDependencies: { "@tauri-apps/cli": "3.0.0-alpha.6" },
   };

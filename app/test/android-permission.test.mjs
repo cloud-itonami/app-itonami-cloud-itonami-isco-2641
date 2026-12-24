@@ -1,7 +1,7 @@
 // Regression guard: INTERNET must never come back. Fails if:
 //   - scripts/remove-network-permission.mjs stops existing,
 //   - it stops transforming plain INTERNET into tools:node="remove",
-//   - scripts/android-apk.sh stops calling it on every build, so a
+//   - scripts/android-apk.mts stops calling it on every build, so a
 //     regenerated gen/ (where `tauri android init` restores plain
 //     INTERNET from CLI templates) would no longer be stripped.
 //
@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 
 const APP = fileURLToPath(new URL("../", import.meta.url));
 const SCRIPT = join(APP, "scripts/remove-network-permission.mjs");
-const BUILD = join(APP, "scripts/android-apk.sh");
+const BUILD = join(APP, "scripts/android-apk.mts");
 
 const PLAIN = '<uses-permission android:name="android.permission.INTERNET" />';
 const MERGED = '<uses-permission android:name="android.permission.INTERNET" tools:node="remove" />';
@@ -52,10 +52,10 @@ test("INTERNET stays removed: per-build script turns plain INTERNET into tools:n
   assert.ok(scriptSrc.includes("android.permission.INTERNET"), "the script names INTERNET");
   assert.ok(scriptSrc.includes('tools:node="remove"'), "the script emits the merger directive");
 
-  const buildSh = await readFile(BUILD, "utf8");
+  const buildScript = await readFile(BUILD, "utf8");
   assert.ok(
-    buildSh.includes("node scripts/remove-network-permission.mjs"),
-    "android-apk.sh re-applies the removal on every build",
+    buildScript.includes('run("node", "scripts/remove-network-permission.mjs")'),
+    "android-apk.mts re-applies the removal on every build",
   );
 
   const dir = await mkdtemp(join(tmpdir(), "isco2641-internet-"));
